@@ -1,4 +1,5 @@
 import { useEffect, useRef, type KeyboardEvent } from 'react'
+import { motion } from 'framer-motion'
 import { FileUp, LoaderCircle, Send } from 'lucide-react'
 
 type Props = {
@@ -32,7 +33,7 @@ export function Composer({ value, documentName, lockedReason, busy, onChange, on
 
   return (
     <div className="composer">
-      <div className="composer-box">
+      <motion.div className="composer-box" layout transition={{ type: "spring", stiffness: 320, damping: 30 }}>
         <textarea
           ref={ref}
           value={value}
@@ -44,10 +45,10 @@ export function Composer({ value, documentName, lockedReason, busy, onChange, on
           placeholder={lockedReason ?? (documentName ? `Ask about ${documentName}…` : 'Add a PDF to start asking questions')}
           aria-label="Your question"
         />
-        <button className="btn btn-send" onClick={onSend} disabled={!canSend} aria-label="Send question">
+        <motion.button className="btn btn-send" whileHover={canSend ? { y: -2, scale: 1.06 } : undefined} whileTap={canSend ? { scale: 0.92 } : undefined} transition={{ type: "spring", stiffness: 420, damping: 18 }} onClick={onSend} disabled={!canSend} aria-label="Send question">
           {busy ? <LoaderCircle size={16} className="spin" /> : <Send size={15} />}
-        </button>
-      </div>
+        </motion.button>
+      </motion.div>
       <div className="composer-meta">
         <button className="link-button" onClick={onAddDocument}><FileUp size={14} /> Add a PDF</button>
         <span><kbd>Enter</kbd> to send · <kbd>Shift</kbd>+<kbd>Enter</kbd> for a new line</span>
