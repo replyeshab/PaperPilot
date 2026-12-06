@@ -1,4 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react'
+import { motion } from 'framer-motion'
 import { Check, FileUp, Globe, LoaderCircle, ShieldCheck, X } from 'lucide-react'
 
 type Props = {
@@ -58,8 +59,8 @@ export function AddDocumentModal({ busy, onClose, onAddUrl, onUpload }: Props) {
   }
 
   return (
-    <div className="modal-backdrop" onMouseDown={event => { if (event.target === event.currentTarget && !busy) onClose() }}>
-      <section className="modal" role="dialog" aria-modal="true" aria-labelledby="add-title">
+    <motion.div className="modal-backdrop" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.18 }} onMouseDown={event => { if (event.target === event.currentTarget && !busy) onClose() }}>
+      <motion.section className="modal" role="dialog" initial={{ opacity: 0, y: 22, scale: 0.96 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 12, scale: 0.98 }} transition={{ type: "spring", stiffness: 280, damping: 25 }} aria-modal="true" aria-labelledby="add-title">
         <header className="modal-head">
           <div className="modal-icon"><FileUp size={18} /></div>
           <button className="icon-button" onClick={onClose} aria-label="Close" disabled={busy}><X size={17} /></button>
@@ -106,8 +107,8 @@ export function AddDocumentModal({ busy, onClose, onAddUrl, onUpload }: Props) {
             </button>
           </div>
         </form>
-      </section>
-    </div>
+      </motion.section>
+    </motion.div>
   )
 }
 
