@@ -638,4 +638,4 @@ body { background: #100d19; }
 
 
 /* Framer Motion owns these elements' entrance and exit transforms. */
-.topbar, .welcome, .message, .suggestion, .modal-backdrop, .modal, .auth-card { animation: none; }
+.topbar, .welcome, .message, .suggestion, .modal-backdrop, .modal, .auth-card, .welcome .eyebrow, .welcome h1, .welcome .lead, .welcome .suggestions, .welcome .privacy, .suggestion:nth-child(n) { animation: none; }
