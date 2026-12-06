@@ -360,15 +360,17 @@ export default function App() {
             </div>
           )}
 
-          {messages.length === 0 && !pending ? (
-            <Welcome documentName={selectedDoc?.name ?? null}
-              hasDocuments={documents.length > 0}
-              disabled={!selectedDoc || pendingFor !== null || lockedReason !== null}
-              onAddDocument={() => setShowAdd(true)}
-              onPick={text => void askQuestion(text)} />
-          ) : (
-            <MessageList messages={messages} pending={pending} />
-          )}
+          <AnimatePresence mode="wait" initial={false}>
+            {messages.length === 0 && !pending ? (
+              <motion.div key="welcome-stage" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.22 }}>
+                <Welcome documentName={selectedDoc?.name ?? null} hasDocuments={documents.length > 0} disabled={!selectedDoc || pendingFor !== null || lockedReason !== null} onAddDocument={() => setShowAdd(true)} onPick={text => void askQuestion(text)} />
+              </motion.div>
+            ) : (
+              <motion.div key="chat-stage" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.22 }}>
+                <MessageList messages={messages} pending={pending} />
+              </motion.div>
+            )}
+          </AnimatePresence>
         </section>
 
         <footer className="dock">
