@@ -16,10 +16,10 @@ export function MessageList({ messages, pending }: Props) {
   return (
     <motion.div className="thread" role="log" aria-live="polite" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
       <AnimatePresence initial={false}>{messages.map(message => (
-        <motion.article key={message.id} className={`message message-${message.role} ${message.failed ? 'is-failed' : ''}`} initial={{ opacity: 0, y: 14, scale: 0.99 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -8 }} transition={{ type: 'spring', stiffness: 260, damping: 25 }}>
-          <div className={`avatar ${message.role === 'assistant' ? 'avatar-ai' : 'avatar-user'}`} aria-hidden="true">
+        <motion.article key={message.id} className={`message message-${message.role} ${message.failed ? 'is-failed' : ''}`} initial={{ opacity: 0, y: 14, scale: 0.99 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -8 }} transition={{ type: 'spring', stiffness: 260, damping: 25 }} layout>
+          <motion.div className={`avatar ${message.role === 'assistant' ? 'avatar-ai' : 'avatar-user'}`} aria-hidden="true" whileHover={{ rotate: message.role === 'assistant' ? -7 : 0, scale: 1.08 }} transition={{ type: 'spring', stiffness: 420, damping: 18 }}>
             {message.role === 'assistant' ? <Sparkles size={14} /> : 'You'}
-          </div>
+          </motion.div>
           <div className="message-body">
             <div className="message-meta">
               <b>{message.role === 'assistant' ? 'PaperPilot' : 'You'}</b>

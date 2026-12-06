@@ -91,14 +91,14 @@ export function AddDocumentModal({ busy, onClose, onAddUrl, onUpload }: Props) {
         <div className="divider"><span>or</span></div>
 
         <form onSubmit={submitFile} className="modal-form">
-          <label className={`file-drop ${file ? 'has-file' : ''} ${dragging ? 'is-dragging' : ''}`} htmlFor="pdf-file"
+          <motion.label className={`file-drop ${file ? 'has-file' : ''} ${dragging ? 'is-dragging' : ''}`} htmlFor="pdf-file" whileHover={{ y: -3, scale: 1.008 }} whileTap={{ scale: 0.99 }} animate={{ borderColor: dragging ? "#f1eee8" : undefined, scale: dragging ? 1.012 : 1 }} transition={{ type: "spring", stiffness: 300, damping: 24 }}
             onDragEnter={() => setDragging(true)} onDragLeave={() => setDragging(false)} onDrop={() => setDragging(false)}>
             <FileUp size={20} />
             <b>{file ? file.name : dragging ? 'Drop your PDF here' : 'Choose or drop a PDF'}</b>
             <small>PDF only · up to {MAX_MB} MB</small>
             <input id="pdf-file" type="file" accept="application/pdf,.pdf" disabled={busy}
               onChange={event => chooseFile(event.target.files?.[0] ?? null)} />
-          </label>
+          </motion.label>
           <div className="modal-foot">
             <span className="modal-tip"><ShieldCheck size={14} /> Only add documents you have permission to use.</span>
             <button className="btn btn-primary" type="submit" disabled={busy || !file}>

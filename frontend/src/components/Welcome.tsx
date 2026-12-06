@@ -32,7 +32,7 @@ export function Welcome({ documentName, hasDocuments, disabled, onPick, onAddDoc
             : 'Add a PDF from a link or upload one to begin.'}
       </motion.p>
       {!hasDocuments && (
-        <motion.button type="button" className="welcome-add-document" onClick={onAddDocument} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3, type: 'spring', stiffness: 220, damping: 22 }} whileHover={{ y: -3 }} whileTap={{ scale: 0.985 }}>
+        <motion.button type="button" className="welcome-add-document" onClick={onAddDocument} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3, type: 'spring', stiffness: 220, damping: 22 }} whileHover={{ y: -4, scale: 1.012, transition: { type: "spring", stiffness: 360, damping: 20 } }} whileTap={{ scale: 0.975 }}>
           <span className="welcome-add-icon"><FilePlus2 size={17} /></span>
           <span className="welcome-add-copy"><b>Add your first PDF</b><small>Upload a file or import it from a link</small></span>
           <ArrowUpRight size={16} className="welcome-add-arrow" aria-hidden="true" />
@@ -40,8 +40,8 @@ export function Welcome({ documentName, hasDocuments, disabled, onPick, onAddDoc
       )}
       <motion.div className="suggestions" variants={container} initial="hidden" animate="visible">
         {suggestions.map(({ icon: Icon, title, detail }) => (
-          <motion.button key={title} className="suggestion" disabled={disabled} onClick={() => onPick(title)} variants={item} whileHover={disabled ? undefined : { y: -5, scale: 1.015 }} whileTap={disabled ? undefined : { scale: 0.985 }}>
-            <span className="suggestion-icon"><Icon size={16} /></span>
+          <motion.button key={title} className="suggestion" disabled={disabled} onClick={() => onPick(title)} variants={item} whileHover={disabled ? undefined : { y: -6, scale: 1.018, transition: { type: 'spring', stiffness: 360, damping: 22 } }} whileTap={disabled ? undefined : { scale: 0.975 }}>
+            <motion.span className="suggestion-icon" whileHover={{ rotate: -6, scale: 1.09 }} transition={{ type: "spring", stiffness: 420, damping: 18 }}><Icon size={16} /></motion.span>
             <span className="suggestion-copy">
               <b>{title}</b>
               <small>{detail}</small>
