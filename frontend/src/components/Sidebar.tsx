@@ -63,7 +63,7 @@ export function Sidebar({
       </label>
 
       <motion.ul className="document-list" layout>
-        {visible.map(doc => (
+        <AnimatePresence initial={false}>{visible.map(doc => (
           <motion.li key={doc.id} layout initial={{ opacity: 0, x: -12 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -14, height: 0, margin: 0 }} transition={{ type: 'spring', stiffness: 300, damping: 26 }} className={`document-row ${doc.id === selectedId ? 'is-selected' : ''}`}>
             <button className="document-select" onClick={() => onSelect(doc.id)} aria-pressed={doc.id === selectedId}>
               <span className="pdf-icon"><FileText size={14} /></span>
@@ -79,7 +79,7 @@ export function Sidebar({
               </button>
             )}
           </motion.li>
-        ))}
+        ))}</AnimatePresence>
         {visible.length === 0 && <li className="empty-small">{documents.length ? 'No matching documents.' : 'No documents yet.'}</li>}
       </motion.ul>
 
