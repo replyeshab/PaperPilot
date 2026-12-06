@@ -635,3 +635,7 @@ body { background: #100d19; }
   .avatar { width: 28px; height: 28px; }
   .suggestion:hover:not(:disabled) { transform: translateY(-2px); }
 }
+
+
+/* Framer Motion owns these elements' entrance and exit transforms. */
+.topbar, .welcome, .message, .suggestion, .modal-backdrop, .modal, .auth-card { animation: none; }
