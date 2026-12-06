@@ -28,7 +28,7 @@ export function MessageList({ messages, pending }: Props) {
             {message.role === 'assistant' ? <Markdown text={message.content} /> : <p className="user-text">{message.content}</p>}
           </div>
         </motion.article>
-      ))}</AnimatePresence>}
+      ))}</AnimatePresence>
       <AnimatePresence>{pending && (
         <motion.article className="message message-assistant" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.22 }}>
           <div className="avatar avatar-ai" aria-hidden="true"><Sparkles size={14} /></div>
