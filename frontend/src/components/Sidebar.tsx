@@ -37,9 +37,9 @@ export function Sidebar({
         </div>
       </div>
 
-      <button className="btn btn-primary new-chat" onClick={onNewConversation} title="New conversation (Ctrl/⌘ K)">
+      <motion.button className="btn btn-primary new-chat" whileHover={{ y: -2, scale: 1.012 }} whileTap={{ scale: 0.98 }} transition={{ type: "spring", stiffness: 380, damping: 20 }} onClick={onNewConversation} title="New conversation (Ctrl/⌘ K)">
         <Plus size={16} /> <span>New conversation</span> <kbd>{SHORTCUT}</kbd>
-      </button>
+      </motion.button>
 
       <nav className="nav" aria-label="Sections">
         <span className="nav-label">Workspace</span>
@@ -49,7 +49,7 @@ export function Sidebar({
       <div className="library-head">
         <span className="nav-label">Library</span>
         <span className="count">{documents.length}</span>
-        <button className="icon-button" aria-label="Add a document" onClick={onAddDocument}><Plus size={15} /></button>
+        <motion.button className="icon-button" aria-label="Add a document" onClick={onAddDocument} whileHover={{ rotate: 90, scale: 1.12 }} whileTap={{ scale: 0.9 }} transition={{ type: "spring", stiffness: 360, damping: 18 }}><Plus size={15} /></motion.button>
       </div>
 
       <label className="library-search">
