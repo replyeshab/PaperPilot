@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { ChevronDown, FileText, X } from 'lucide-react'
 import { Analytics } from '@vercel/analytics/react'
+import { AnimatePresence, motion } from 'framer-motion'
 import { AddDocumentModal } from './components/AddDocumentModal'
 import { AuthScreen } from './components/AuthScreen'
 import { Composer } from './components/Composer'
@@ -299,7 +300,7 @@ export default function App() {
   }
 
   if (authState === 'signed-out') {
-    return <AuthScreen onAuthenticated={result => void handleAuthenticated(result)} notice={authNotice} />
+    return <AnimatePresence mode="wait"><motion.div key="auth" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.25 }}><AuthScreen onAuthenticated={result => void handleAuthenticated(result)} notice={authNotice} /></motion.div></AnimatePresence>
   }
 
   return (
@@ -384,9 +385,7 @@ export default function App() {
         </footer>
       </main>
 
-      {showAdd && (
-        <AddDocumentModal busy={adding} onClose={() => setShowAdd(false)} onAddUrl={addUrl} onUpload={uploadFile} />
-      )}
+      <AnimatePresence>{showAdd && <AddDocumentModal busy={adding} onClose={() => setShowAdd(false)} onAddUrl={addUrl} onUpload={uploadFile} />}</AnimatePresence>
       <Analytics />
     </div>
   )
