@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { AnimatePresence, motion } from 'framer-motion'
 import { Sparkles } from 'lucide-react'
 import type { ChatMessage } from '../services/api'
 import { Markdown } from '../lib/markdown'
@@ -13,9 +14,9 @@ export function MessageList({ messages, pending }: Props) {
   }, [messages.length, pending])
 
   return (
-    <div className="thread" role="log" aria-live="polite">
+    <motion.div className="thread" role="log" aria-live="polite" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
       {messages.map(message => (
-        <article key={message.id} className={`message message-${message.role} ${message.failed ? 'is-failed' : ''}`}>
+        <motion.article key={message.id} className={`message message-${message.role} ${message.failed ? 'is-failed' : ''}`} initial={{ opacity: 0, y: 14, scale: 0.99 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -8 }} transition={{ type: 'spring', stiffness: 260, damping: 25 }}>
           <div className={`avatar ${message.role === 'assistant' ? 'avatar-ai' : 'avatar-user'}`} aria-hidden="true">
             {message.role === 'assistant' ? <Sparkles size={14} /> : 'You'}
           </div>
@@ -26,10 +27,10 @@ export function MessageList({ messages, pending }: Props) {
             </div>
             {message.role === 'assistant' ? <Markdown text={message.content} /> : <p className="user-text">{message.content}</p>}
           </div>
-        </article>
+        </motion.article>
       ))}
       {pending && (
-        <article className="message message-assistant">
+        <motion.article className="message message-assistant" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.22 }}>
           <div className="avatar avatar-ai" aria-hidden="true"><Sparkles size={14} /></div>
           <div className="message-body">
             <div className="message-meta"><b>PaperPilot</b><span>thinking</span></div>
@@ -38,9 +39,9 @@ export function MessageList({ messages, pending }: Props) {
               <em>Searching the document and composing an answer…</em>
             </div>
           </div>
-        </article>
+        </motion.article>
       )}
       <div ref={endRef} />
-    </div>
+    </motion.div>
   )
 }
