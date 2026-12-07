@@ -1,7 +1,10 @@
-import json
-import tempfile
+import sys
 import unittest
 from pathlib import Path
+
+EVALUATION_DIR = Path(__file__).resolve().parents[1] / "evaluation"
+if str(EVALUATION_DIR) not in sys.path:
+    sys.path.insert(0, str(EVALUATION_DIR))
 
 from metrics import evaluate_case, evaluate_jsonl, ndcg_at_k, precision_at_k, recall_at_k, reciprocal_rank
 
