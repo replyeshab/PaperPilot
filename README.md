@@ -89,3 +89,7 @@ docker-compose.yml   Local PostgreSQL/pgvector, backend, and frontend services
 ## Development status
 
 PaperPilot is an actively developed project. Current work focuses on making document selection, PDF indexing, and retrieval dependable across multiple files and larger documents. OCR for scanned PDFs, page-number citations, and richer retrieval evaluation are potential next steps.
+
+## Retrieval evaluation
+
+PaperPilot includes a dependency-free offline retrieval benchmark and unit tests. See [`backend/evaluation/README.md`](backend/evaluation/README.md) for the JSONL schema, held-out evaluation protocol, and commands. The harness reports Precision@5, Recall@5, MRR@5, NDCG@5, and measured retrieval latency. LLM faithfulness and answer correctness are intentionally not claimed by retrieval-only scores; add human-reviewed labels before reporting them.
