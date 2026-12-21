@@ -48,3 +48,12 @@ def test_repeated_failed_logins_are_throttled(client, signed_up, monkeypatch):
     blocked = client.post("/api/auth/login", json={"email": "target@example.com", "password": "a-strong-pass"},
                           headers={"X-Forwarded-For": "203.0.113.9"})
     assert blocked.status_code == 429
+
+
+
+def test_security_headers_are_present(client):
+    response = client.get("/api/health")
+    assert response.headers["x-content-type-options"] == "nosniff"
+    assert response.headers["x-frame-options"] == "DENY"
+    assert response.headers["referrer-policy"] == "strict-origin-when-cross-origin"
+    assert response.headers["cache-control"] == "no-store"

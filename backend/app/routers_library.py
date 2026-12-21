@@ -140,6 +140,13 @@ def add_document(payload: AddDocumentRequest, user: dict = Depends(current_user)
     parsed = urlparse(url)
     if parsed.scheme not in {"http", "https"} or not parsed.netloc:
         raise HTTPException(status_code=422, detail="Provide a valid HTTP or HTTPS PDF URL.")
+    # Never accept credentials in a URL: they can leak through logs, database records,
+    # error messages, browser history, and the document metadata API.
+    if parsed.username is not None or parsed.password is not None:
+        raise HTTPException(status_code=422, detail="PDF URLs must not contain usernames or passwords.")
+    expected_port = 443 if parsed.scheme == "https" else 80
+    if parsed.port is not None and parsed.port != expected_port:
+        raise HTTPException(status_code=422, detail="PDF URLs may only use the standard port for their scheme.")
     if not parsed.path.lower().endswith(".pdf"):
         raise HTTPException(status_code=422, detail="The source URL must point to a .pdf file.")
 
