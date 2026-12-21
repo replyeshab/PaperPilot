@@ -29,7 +29,8 @@ export class ApiError extends Error {
   }
 }
 
-const API_BASE = (import.meta.env.VITE_API_BASE_URL ?? '').replace(/\/+$/, '')
+const PRODUCTION_API_BASE = 'https://paperpilot-97ua.onrender.com'
+const API_BASE = (import.meta.env.VITE_API_BASE_URL || PRODUCTION_API_BASE).replace(/\/+$/, '')
 const TIMEOUTS: Record<'default' | 'chat' | 'upload', number> = { default: 20_000, chat: 150_000, upload: 480_000 }
 const UNREACHABLE = 'Could not reach the PaperPilot server. Check your connection and try again.'
 
