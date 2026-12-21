@@ -34,9 +34,9 @@ class Settings(BaseSettings):
     login_max_failures: int = 10
     login_window_seconds: int = 900
 
-    cors_origins: str = "http://localhost:5173,http://127.0.0.1:5173"
-    # Keep uploads bounded for the free-tier API process. Override with
-    # MAX_UPLOAD_MB in production if the deployment has more memory available.
+    # Include the production frontend so a missing Render env var does not silently block the live UI.
+    cors_origins: str = "http://localhost:5173,http://127.0.0.1:5173,https://paper-pilot-ss9w-ten.vercel.app"
+    # Keep uploads bounded for the free-tier API process. Override with MAX_UPLOAD_MB in production if the deployment has more memory available.
     max_upload_mb: int = 50
 
     model_config = SettingsConfigDict(env_file=BACKEND_ROOT / ".env", env_file_encoding="utf-8", extra="ignore")
