@@ -46,6 +46,17 @@ app.include_router(library_router)
 app.include_router(chat_router)
 
 
+@app.get("/", tags=["system"])
+def root() -> dict[str, str]:
+    """Simple service landing endpoint for Render and human visitors."""
+    return {
+        "service": settings.app_name,
+        "status": "running",
+        "health": "/api/health",
+        "docs": "/docs",
+    }
+
+
 @app.exception_handler(OperationalError)
 async def database_unavailable(request: Request, exc: OperationalError) -> JSONResponse:
     logger.error("Database error on %s %s: %s", request.method, request.url.path, exc.__class__.__name__)
