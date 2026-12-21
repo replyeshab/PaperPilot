@@ -45,3 +45,20 @@ def test_unreadable_pdf_is_rolled_back_and_not_charged(client, signed_up, monkey
     assert response.status_code == 422
     assert client.get("/api/quota", headers=headers).json()["used"] == 0
     assert all(d["source"] != "https://example.com/bad.pdf" for d in client.get("/api/documents", headers=headers).json())
+
+
+
+def test_pdf_url_rejects_embedded_credentials_and_nonstandard_ports(client, signed_up):
+    headers, _ = signed_up()
+    credential_url = client.post(
+        "/api/documents",
+        json={"url": "https://user:password@example.com/private.pdf"},
+        headers=headers,
+    )
+    assert credential_url.status_code == 422
+    port_url = client.post(
+        "/api/documents",
+        json={"url": "https://example.com:8443/private.pdf"},
+        headers=headers,
+    )
+    assert port_url.status_code == 422
