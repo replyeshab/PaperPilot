@@ -28,12 +28,31 @@ async def lifespan(_: FastAPI):
     yield
 
 
+_production = settings.environment.strip().lower() == "production"
+
 app = FastAPI(
     title=settings.app_name,
     version="2.0.0",
     description="Question answering over PDFs with accounts, saved history and a shared request budget.",
     lifespan=lifespan,
+    docs_url=None if _production else "/docs",
+    redoc_url=None if _production else "/redoc",
+    openapi_url=None if _production else "/openapi.json",
 )
+
+
+@app.middleware("http")
+async def security_headers(request: Request, call_next):
+    response = await call_next(request)
+    response.headers.setdefault("X-Content-Type-Options", "nosniff")
+    response.headers.setdefault("X-Frame-Options", "DENY")
+    response.headers.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
+    response.headers.setdefault("Permissions-Policy", "camera=(), microphone=(), geolocation=()")
+    response.headers.setdefault("X-Permitted-Cross-Domain-Policies", "none")
+    response.headers.setdefault("Strict-Transport-Security", "max-age=31536000")
+    # API responses include account data, document metadata and conversation content.
+    response.headers.setdefault("Cache-Control", "no-store")
+    return response
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.allowed_origins,
